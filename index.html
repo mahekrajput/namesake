@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Namesake: Indian company search</title>
+  <meta name="description" content="Search 600 Indian companies by current name, previous name or registration number, and tell apart companies that share a name.">
+  <meta name="theme-color" content="#0d4537">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d4537'/%3E%3Crect x='6' y='6' width='13' height='13' fill='none' stroke='white' stroke-width='2.5'/%3E%3Crect x='13' y='13' width='13' height='13' fill='%23f6bd3a'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to results</a>
+
+  <header class="intro">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="9" y="9" width="13" height="13" fill="var(--marigold)"/></svg>
+        Namesake
+      </a>
+      <h1>Many companies share a name. Find the right one.</h1>
+      <label for="query">Search 600 Indian companies by name, previous name or registration number. Small spelling mistakes are fine.</label>
+    </div>
+  </header>
+
+  <div class="search-bar" role="search">
+    <form id="search-form" class="wrap" action="./">
+      <div class="search-row">
+        <input id="query" name="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="e.g. Kaveriya Trading">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <p id="announcer" class="visually-hidden" role="status"></p>
+
+  <main id="content" class="wrap layout">
+    <details id="filters" class="filters" open>
+      <summary>Filter by status or state <span id="filter-count"></span></summary>
+      <fieldset>
+        <legend>Status</legend>
+        <div id="status-options"></div>
+      </fieldset>
+      <fieldset>
+        <legend>State</legend>
+        <div id="state-options" class="state-options"></div>
+      </fieldset>
+    </details>
+
+    <div class="content">
+      <div class="summary-row">
+        <p id="summary" tabindex="-1"></p>
+        <button type="button" id="clear-filters" class="link" data-action="clear-filters" hidden>Clear filters</button>
+      </div>
+
+      <div id="results" hidden></div>
+
+      <!-- Shown until something is typed or filtered -->
+      <div id="start" class="start">
+        <section>
+          <h2>Start with whatever you have</h2>
+          <ul class="examples" role="list">
+            <li><span>The name it uses now</span><button type="button" class="link" data-search="Udayan Healthcare Limited">Udayan Healthcare Limited</button></li>
+            <li><span>A name it used before</span><button type="button" class="link" data-search="Everline Foods">Everline Foods</button></li>
+            <li><span>A spelling you are unsure of</span><button type="button" class="link" data-search="Kaveria Tradng">Kaveria Tradng</button></li>
+            <li><span>The last six digits of its number</span><button type="button" class="link" data-search="100411">100411</button></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>How to read a registration number</h2>
+          <p>Two companies can have the same name, but never the same number. This one belongs to Quillon Agro India Private Limited.</p>
+          <dl class="anatomy">
+            <div><dt>U</dt><dd>Not listed on a stock exchange</dd></div>
+            <div><dt>91543</dt><dd>Industry code</dd></div>
+            <div><dt>WB</dt><dd>State, West Bengal</dd></div>
+            <div><dt>1991</dt><dd>Year it was incorporated</dd></div>
+            <div><dt>PTC</dt><dd>Private limited company</dd></div>
+            <div class="unique"><dt>100411</dt><dd>Its own number, enough to find it here</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="wrap">All 600 companies are fictional sample data. This is not an official register.</p>
+  </footer>
+
+  <script>
+    // Opened by double-clicking? Browsers block the data then, so say what to do.
+    if (location.protocol === 'file:') {
+      document.querySelector('#start').innerHTML =
+        '<div class="message"><h2>This page needs a local server</h2><p>Open a terminal in the project folder, run <strong>npm start</strong>, then visit http://localhost:3000.</p></div>';
+    }
+  </script>
+  <noscript><p class="wrap">Searching needs JavaScript. Turn it on in your browser, then reload.</p></noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

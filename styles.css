@@ -1,0 +1,269 @@
+/* Anek Latin, by the Indian type foundry Ek Type. Kept in the project, so no
+   outside font service is needed. The second file holds only the rupee sign. */
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('fonts/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('fonts/anek-latin-rupee.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
+:root {
+  --green: #0d4537;       /* header, main identity */
+  --green-link: #0b6a50;  /* links and buttons on white */
+  --marigold: #f6bd3a;    /* main button */
+  --highlight: #ffe39a;   /* marks matched text, like a highlighter pen */
+  --ink: #17302a;
+  --ink-soft: #52665f;
+  --line: #d5dfda;
+  --line-strong: #17302a;
+  --ground: #eff4f1;
+  --white: #ffffff;
+
+  --active: #0b6a50;
+  --amalgamated: #4650a8;
+  --strike-off: #a5321f;
+  --liquidation: #8a5300;
+
+  /* One set of columns, shared by the titles and every row, so all line up. */
+  --columns: minmax(7.5rem, 1fr) 6.5rem minmax(20rem, 1.9fr) 9.5rem 7rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 7rem; } /* keeps focused items clear of the fixed search bar */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 'Anek Latin', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+mark { background: var(--highlight); color: inherit; padding: 0 0.1em; margin: 0 -0.1em; }
+
+:focus-visible { outline: 3px solid var(--green-link); outline-offset: 2px; }
+.intro :focus-visible, .search-bar :focus-visible { outline-color: var(--marigold); }
+#summary:focus, .company-name:focus { outline: none; } /* focused by code only, to guide screen readers */
+
+/* Read by screen readers, not shown. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; background: var(--white); padding: 0.5rem 1rem; }
+
+.link {
+  background: none; border: 0; padding: 0;
+  color: var(--green-link); font-weight: 600; text-align: left;
+  text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Header and search ---------- */
+
+.intro { background: var(--green); color: var(--white); padding-block: 1.25rem 0.25rem; }
+.brand {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: inherit; text-decoration: none; font-weight: 700; font-size: 1.25rem;
+}
+.brand svg { width: 1.5rem; }
+h1 {
+  margin-top: 2.25rem;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem);
+  line-height: 1.08; font-weight: 650; font-stretch: 88%; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.intro label { display: block; margin-top: 0.6rem; font-size: 1.15rem; line-height: 1.4; }
+
+/* Stays in reach while scrolling through results. */
+.search-bar { display: block; position: sticky; top: 0; z-index: 2; background: var(--green); color: var(--white); padding-block: 0.9rem 1.25rem; }
+.search-row { display: flex; background: var(--white); border-radius: 6px; padding: 5px; }
+.search-row:has(input:focus) { outline: 3px solid var(--marigold); outline-offset: 2px; }
+.search-row input {
+  flex: 1; min-width: 0; height: 3.25rem; padding: 0 1rem;
+  border: 0; background: none; color: var(--ink); font-size: 1.35rem; font-weight: 500;
+}
+.search-row input::placeholder { color: #6a7a74; font-weight: 400; opacity: 1; }
+.search-row input:focus { outline: none; } /* the whole row shows the focus */
+.search-row button { border: 0; border-radius: 3px; background: var(--marigold); color: var(--ink); font-weight: 700; padding: 0 1.75rem; }
+.search-row button:hover { background: #ffcd5c; }
+.search-row button:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+
+/* Windows high-contrast mode removes backgrounds, so draw the search box edges. */
+@media (forced-colors: active) {
+  .search-row, .search-row button { border: 1px solid; }
+}
+
+/* ---------- Layout ---------- */
+
+.layout { flex: 1; padding-block: 1rem 4rem; }
+.content { min-width: 0; }
+.summary-row { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline; }
+.summary-row p { font-weight: 600; font-size: 1.2rem; overflow-wrap: anywhere; }
+
+/* ---------- Filters ---------- */
+
+.filters { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 1.25rem; }
+.filters summary { padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; }
+#filter-count { color: var(--green-link); margin-left: 0.5rem; }
+.filters fieldset { padding: 0 1rem 1rem; min-width: 0; }
+.filters legend { font-weight: 650; padding: 0 0 0.25rem; }
+.option { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.5rem 0; cursor: pointer; }
+.option input { width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--green-link); flex: none; }
+.option-label { flex: 1; min-width: 0; }
+.option small { display: block; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.3; }
+.option-count { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.option:hover .option-label { text-decoration: underline; text-underline-offset: 0.2em; }
+.option-none .option-label, .option-none .option-count { color: #62726c; }
+.state-options { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+
+/* ---------- Status ---------- */
+
+.status { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; white-space: nowrap; }
+.status svg { width: 0.95rem; height: 0.95rem; flex: none; }
+.status-active { color: var(--active); }
+.status-amalgamated { color: var(--amalgamated); }
+.status-strike-off { color: var(--strike-off); }
+.status-under-liquidation { color: var(--liquidation); }
+
+/* ---------- Results (phone first) ---------- */
+
+.columns { display: none; }
+.group { border-top: 2px solid var(--line-strong); padding-top: 0.9rem; margin-top: 1.25rem; }
+.group-heading { padding-bottom: 0.6rem; }
+.company-name { font-size: 1.4rem; line-height: 1.2; font-weight: 650; font-stretch: 92%; }
+.shared, .found-by { color: var(--ink-soft); }
+.shared { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+
+.company { border-top: 1px solid var(--line); padding-block: 0.85rem; }
+.company dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1rem; }
+.company dt { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.3; }
+.company dd { font-variant-numeric: tabular-nums; }
+.cell-state dd { font-weight: 600; }
+.cell-number { grid-column: 1 / -1; order: 1; }
+.cell-number dd { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.previous { margin-top: 0.5rem; color: var(--ink-soft); }
+.previous mark { color: var(--ink); }
+
+.number { display: inline-flex; gap: 0.32em; white-space: nowrap; }
+.number span:last-child:not(:first-child) { font-weight: 700; } /* the part that is unique */
+.copy {
+  position: relative;
+  border: 1px solid var(--line); border-radius: 3px; background: var(--white);
+  color: var(--green-link); font-size: 0.9rem; font-weight: 600; min-width: 4.4rem; padding: 0.45rem 0.5rem;
+}
+.copy:hover { border-color: var(--green-link); }
+
+.more, .button {
+  border: 0; border-radius: 6px; background: var(--green-link); color: var(--white);
+  font-weight: 650; padding: 0.7rem 1.25rem;
+}
+.more { margin-top: 1.5rem; }
+.more:hover, .button:hover { background: var(--green); }
+
+/* ---------- Messages ---------- */
+
+.notice { background: var(--highlight); border-radius: 6px; padding: 0.75rem 1rem; margin-top: 0.75rem; overflow-wrap: anywhere; }
+.message { background: var(--ground); border-radius: 6px; padding: 1.75rem 1.5rem; margin-top: 0.75rem; overflow-wrap: anywhere; }
+.message p, .message .button { margin-top: 0.6rem; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 650; font-stretch: 92%; text-wrap: balance; }
+.tips { margin-top: 0.75rem; padding-left: 1.1rem; list-style: disc; }
+.tips li { margin-top: 0.25rem; }
+.suggestions { margin-top: 2.25rem; }
+
+/* ---------- Start screen ---------- */
+
+.start { display: grid; gap: 3rem; padding-top: 0.5rem; }
+.start section > p { max-width: 38rem; margin-top: 0.5rem; }
+.examples { margin-top: 0.75rem; border-top: 2px solid var(--line-strong); }
+.examples li { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
+.examples span { display: block; color: var(--ink-soft); }
+.examples button { font-size: 1.2rem; }
+
+.anatomy { margin-top: 1rem; }
+.anatomy div { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; border-top: 1px solid var(--line); padding: 0.5rem 0; }
+.anatomy dt { font-size: 1.5rem; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.anatomy dd { line-height: 1.35; }
+.anatomy .unique dt { background: var(--highlight); justify-self: start; padding: 0 0.15em; margin-left: -0.15em; }
+
+footer { background: var(--ground); color: var(--ink-soft); padding-block: 1.25rem; }
+
+/* ---------- Very narrow phones ---------- */
+
+@media (max-width: 22rem) {
+  .state-options { grid-template-columns: 1fr; }
+  .cell-number dd { flex-wrap: wrap; }
+  .search-row button { padding-inline: 1rem; }
+}
+
+/* Phones with the text size doubled: stack everything, let long items wrap. */
+@media (max-width: 16rem) {
+  .company dl { grid-template-columns: 1fr; }
+  .number { flex-wrap: wrap; }
+  .status { white-space: normal; }
+  .search-row { flex-direction: column; }
+  .search-row input { flex: none; padding-inline: 0.5rem; }
+  .search-row button { padding-block: 0.4rem; }
+  .search-bar { position: static; } /* it would cover too much of the screen */
+  .anatomy div { grid-template-columns: 1fr; }
+  h1, h2, .company-name, .link { overflow-wrap: anywhere; }
+}
+
+/* ---------- Tablets ---------- */
+
+@media (min-width: 40rem) {
+  .company dl { grid-template-columns: repeat(4, 1fr); }
+  .cell-number dd { justify-content: flex-start; }
+  .state-options { grid-template-columns: repeat(3, 1fr); }
+  #status-options { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .examples li { display: grid; grid-template-columns: 17rem 1fr; align-items: baseline; }
+}
+
+/* ---------- Laptops: filters at the side, results in columns ---------- */
+
+@media (min-width: 60rem) {
+  .layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; padding-top: 1.75rem; }
+  .filters { border: 0; margin: 0; }
+  .filters summary { display: none; }
+  .filters fieldset { padding: 0 0 1.5rem; }
+  .option { padding: 0.3rem 0; }
+  #status-options, .state-options { display: block; }
+
+  .anatomy { display: flex; }
+  .anatomy div { display: block; flex: 1 1 auto; border: 0; border-top: 2px solid var(--line-strong); padding: 0.6rem 0.9rem 0 0; max-width: 9.5rem; }
+  .anatomy dt { font-size: 2rem; }
+}
+
+@media (min-width: 76rem) {
+  .columns, .company dl { display: grid; grid-template-columns: var(--columns); gap: 0 1rem; align-items: center; }
+  .columns { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.75rem; }
+  .group { margin-top: 0.4rem; padding-top: 0.7rem; }
+  .group + .group { margin-top: 1.5rem; }
+  .group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+  .company { padding-block: 0.4rem; }
+  .cell-number { grid-column: auto; order: 0; }
+  .copy { padding-block: 0.2rem; }
+  .cell-capital, .columns span:last-child { text-align: right; }
+  .previous { margin-top: 0; }
+
+  /* Column titles say it once; labels stay available to screen readers. */
+  .company dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
